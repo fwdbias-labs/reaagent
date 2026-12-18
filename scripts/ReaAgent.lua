@@ -1,0 +1,24 @@
+-- @description ReaAgent: MCP-Agnostic Companion Scripts for REAPER
+-- @author Josh Caldwell (FWDBIAS Labs)
+-- @version 0.1.0
+-- @metapackage
+-- @provides
+--   [main] ReaAgent_Inspect.lua
+--   [main] ReaAgent_Mix.lua
+--   [main] ReaAgent_VolEnv.lua
+--   [main] ReaAgent_Master.lua
+--   [main] ReaAgent_Export.lua
+--   [main] ReaAgent_GrooveNudge.lua
+--   [main] ReaAgent_ActivityLog.lua
+--   [nomain] lib/reaagent_core.lua
+-- @changelog
+--   + Initial release.
+-- @about
+--   # ReaAgent
+--
+--   A small set of generalized, MCP-agnostic REAPER ReaScripts for reliable
+--   agent-driven mixing, volume automation, Master bus setup, batch stem
+--   exports, MIDI groove nudging, and session activity logging.
+--
+--   Shared as-is under the MIT License, with no assumption of support.
+--   Developed with agentic programming tools.

@@ -1,0 +1,9 @@
+# Example ReaAgent volume envelope manifest
+# Columns: TrackNameOrGUID <TAB> TIME_SEC <TAB> GAIN_DB [<TAB> REL|ABS]
+# REL mode adds GAIN_DB onto the track's stored pre-automation fader anchor.
+
+Lead Vox	0.0	0.0	REL
+Lead Vox	32.0	1.5	REL
+Lead Vox	64.0	0.0	REL
+Bass	0.0	0.0	REL
+Bass	32.0	-1.0	REL

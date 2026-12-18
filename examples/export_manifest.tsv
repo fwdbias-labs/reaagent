@@ -1,0 +1,8 @@
+# Example ReaAgent batch export manifest
+# SAVE_BEFORE_EXPORT=1
+# ALLOW_OVERWRITE=0
+# DEFER_THRESHOLD=3
+
+MASTER	-	/tmp/reaagent_demo_export/master.wav
+STEM	Lead Vox	/tmp/reaagent_demo_export/stems/Lead_Vox.wav
+STEM	Bass	/tmp/reaagent_demo_export/stems/Bass.wav

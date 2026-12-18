@@ -1,0 +1,10 @@
+# Example ReaAgent mix manifest
+# Optional: mirror status to a custom ExtState section
+# EXTSTATE_SECTION=reaper_mcp_script_result
+
+VOL	Lead Vox	-2.0
+PAN	Rhythm Guitar L	-0.65
+MUTE	Guide Click	1
+ADD_FX	Lead Vox	VST: ReaEQ (Cockos)
+EQ	Lead Vox	-1	1	120	-3.0	0.7
+SEND	Lead Vox	Vocal Reverb	-14.0

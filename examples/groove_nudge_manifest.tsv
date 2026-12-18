@@ -1,0 +1,11 @@
+# Example ReaAgent MIDI groove nudge manifest
+# TRACK=Bass
+# TRACK=Drums
+# STRENGTH=0.60
+# MAX_SHIFT_MS=45.0
+# WINDOW_MS=90.0
+
+0.500
+1.004
+1.498
+2.003

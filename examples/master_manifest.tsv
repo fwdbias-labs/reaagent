@@ -1,0 +1,10 @@
+# Example ReaAgent Master bus manifest
+# Columns:
+#   BYPASS_FX <TAB> FX_SUBSTRING <TAB> 1|0
+#   EQ        <TAB> BAND(1..4) <TAB> FREQ_HZ <TAB> GAIN_DB [<TAB> BW_OCT]
+#   LIMIT     <TAB> THRESH_DB <TAB> CEIL_DB [<TAB> TRUE_PEAK(0|1)]
+
+BYPASS_FX	Reference Meter	1
+EQ	1	35	-1.5	0.7
+EQ	4	10000	0.8	1.2
+LIMIT	-2.0	-1.0	1

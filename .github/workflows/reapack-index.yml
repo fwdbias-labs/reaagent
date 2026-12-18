@@ -1,0 +1,45 @@
+name: ReaPack Index
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'index.xml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+
+      - name: Install pandoc
+        run: sudo apt-get update && sudo apt-get install -y pandoc
+
+      - name: Install reapack-index
+        run: gem install reapack-index
+
+      - name: Validate package headers (PR)
+        if: github.event_name == 'pull_request'
+        run: reapack-index --check
+
+      - name: Update and push index.xml (main)
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          reapack-index --commit
+          git push
