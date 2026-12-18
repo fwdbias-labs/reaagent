@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<index version="1" name="ReaAgent (FWDBIAS Labs)" commit="d0cee564bb1939d0056ada2efabd8f8ca5d6bfdb">
+  <category name="scripts">
+    <reapack name="ReaAgent.lua" type="script" desc="ReaAgent: MCP-Agnostic Companion Scripts for REAPER">
+      <metadata>
+        <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
+{\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
+\widowctrl\hyphauto
+
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 ReaAgent\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 A small set of generalized, MCP-agnostic REAPER ReaScripts for reliable agent-driven mixing, volume automation, Master bus setup, batch stem exports, MIDI groove nudging, and session activity logging.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Shared as-is under the MIT License, with no assumption of support. Developed with agentic programming tools.\par}
+}
+]]></description>
+      </metadata>
+      <version name="0.1.0" author="Josh Caldwell (FWDBIAS Labs)" time="2026-12-18T23:53:46Z">
+        <changelog><![CDATA[+ Initial release.]]></changelog>
+        <source main="main" file="ReaAgent_Inspect.lua">https://github.com/fwdbias-labs/reaagent/raw/d0cee564bb1939d0056ada2efabd8f8ca5d6bfdb/scripts/ReaAgent_Inspect.lua</source>
+        <source main="main" file="ReaAgent_Mix.lua">https://github.com/fwdbias-labs/reaagent/raw/d0cee564bb1939d0056ada2efabd8f8ca5d6bfdb/scripts/ReaAgent_Mix.lua</source>
+        <source main="main" file="ReaAgent_VolEnv.lua">https://github.com/fwdbias-labs/reaagent/raw/d0cee564bb1939d0056ada2efabd8f8ca5d6bfdb/scripts/ReaAgent_VolEnv.lua</source>
+        <source main="main" file="ReaAgent_Master.lua">https://github.com/fwdbias-labs/reaagent/raw/d0cee564bb1939d0056ada2efabd8f8ca5d6bfdb/scripts/ReaAgent_Master.lua</source>
+        <source main="main" file="ReaAgent_Export.lua">https://github.com/fwdbias-labs/reaagent/raw/d0cee564bb1939d0056ada2efabd8f8ca5d6bfdb/scripts/ReaAgent_Export.lua</source>
+        <source main="main" file="ReaAgent_GrooveNudge.lua">https://github.com/fwdbias-labs/reaagent/raw/d0cee564bb1939d0056ada2efabd8f8ca5d6bfdb/scripts/ReaAgent_GrooveNudge.lua</source>
+        <source main="main" file="ReaAgent_ActivityLog.lua">https://github.com/fwdbias-labs/reaagent/raw/d0cee564bb1939d0056ada2efabd8f8ca5d6bfdb/scripts/ReaAgent_ActivityLog.lua</source>
+        <source file="lib/reaagent_core.lua">https://github.com/fwdbias-labs/reaagent/raw/d0cee564bb1939d0056ada2efabd8f8ca5d6bfdb/scripts/lib/reaagent_core.lua</source>
+      </version>
+    </reapack>
+  </category>
+  <metadata>
+    <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
+{\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
+\widowctrl\hyphauto
+
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 ReaAgent\par}
+{\pard \ql \f0 \sa180 \li720 \fi0 {\b Standalone, MCP-agnostic companion scripts for REAPER - Shared As-Is (MIT License)} A small set of generalized REAPER ReaScripts I developed with agentic programming tools for my own studio and shared as-is, with no assumption of support. Take them, fork them, and run with them.\par}
+{\pard \ql \f0 \sa180 \li720 \fi0 GitHub Issues are disabled by default. Share remixes, workflow ideas, or show-and-tell in {\b Discussions}.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 Why ReaAgent Exists (and is it an MCP?)\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 If you're experimenting with connecting AI agents to your DAW, you've probably used an MCP (Model Context Protocol) server to do it. REAPER MCP servers are useful for exploration, but they have some limitations that are common to MCP implementations that limit their usefulness for mixing assistance:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Track index shifts:} Inserting or reordering a track makes 0-based track indices target the wrong track.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Normalized parameter guesswork:} Guessing {\f1 0.0..1.0} values for EQ frequency, gain, or limiter ceiling is fragile across plugins.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Clobbered faders:} Activating a volume envelope resets {\f1 D_VOL} to {\f1 0 dB} and wipes out pre-automation bus balances on repeated runs.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Modal dialogs and timeouts:} Batch renders trigger overwrite prompts or stall MCP heartbeats on large stem exports.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Lack of an audit trail:} After letting an agent adjust a mix, it's hard to see what actually changed.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Instead of forking an upstream REAPER MCP and taking on a maintenance treadmill, I split out a tiny, MCP-agnostic layer inside REAPER. Any MCP server, CLI script, or shell command can write a plain manifest, trigger one REAPER Action, and read back a structured JSON receipt.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 What This Lets an Agent Do (and What It Can't Do)\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 What it can do reliably\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Inspect your session:} Read BPM, Master FX, and every track's exact name, {\f1 \{GUID\}}, fader dB, pan, mute, solo, FX chain, and sends without guessing track indices.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Make clean mix passes:} Adjust volumes, pans, mutes, sends, and stock ReaEQ bands across multiple tracks in a single Undo block.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Write repeatable volume rides:} Automate section lifts or dips (for example, pushing a vocal up +1.5 dB in the chorus) while preserving your original pre-automation fader levels.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Configure a basic Master chain:} Bypass reference or metering plugins, set Master ReaEQ bands, and dial in ReaLimit threshold and ceiling.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Batch export master and stems:} Render a full mix plus soloed stems without overwrite popups, then restore your solo states and render settings automatically.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Tighten MIDI timing:} Nudge MIDI notes on target tracks toward measured onset or bar timestamps.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Show its work:} Every change writes a JSON receipt and appends a before/after diff to {\f1 reaagent_activity.jsonl}, which you can inspect right inside REAPER with {\f1 ReaAgent_ActivityLog.lua}.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 What you shouldn't expect it to do\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Listen to your mix on its own:} ReaAgent only controls REAPER. Unless you pair it with separate audio analysis or bounce-listening tools, an agent can't hear whether a vocal is harsh or a bass is muddy.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Drive complex third-party plugin UIs:} Exact parameter control targets stock Cockos ReaEQ and ReaLimit (plus adding or bypassing other plugins by name). It's not built for deep patch design inside third-party synths or multi-page channel strips.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Do detailed audio editing:} It doesn't comp vocal takes, edit breaths, crossfade audio items, or do phase-aligned multitrack drum editing.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Replace your ears or taste:} I use it to offload repetitive setup, structured balance passes, automation rides, and stem exports - and I always keep a single {\f1 Cmd+Z} / {\f1 Ctrl+Z} ready if I don't like a pass.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 Included Scripts\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 | Action Script | Purpose | | :--- | :--- | | {\f1 ReaAgent_Inspect.lua} | Read-only project snapshot (BPM, Master FX, every track's GUID, name, fader dB, pan, mute, solo, FX, sends). | | {\f1 ReaAgent_Mix.lua} | Declarative {\f1 VOL}, {\f1 PAN}, {\f1 MUTE}, {\f1 ADD_FX}, {\f1 ADD_FX_NEW}, {\f1 EQ}, and {\f1 SEND} in one Undo block. | | {\f1 ReaAgent_VolEnv.lua} | Idempotent {\f1 REL} or {\f1 ABS} volume envelopes using a {\f1 P_EXT} fader anchor and {\f1 ScaleToEnvelopeMode}. | | {\f1 ReaAgent_Master.lua} | Idempotent Master bus {\f1 BYPASS_FX}, {\f1 EQ} (ReaEQ), and {\f1 LIMIT} (ReaLimit with ISP margin). | | {\f1 ReaAgent_Export.lua} | Solo-restoring {\f1 MASTER} and {\f1 STEM} batch renderer with overwrite guard and {\f1 reaper.defer()} for larger batches. | | {\f1 ReaAgent_GrooveNudge.lua} | Pulls MIDI notes on target tracks toward measured onset or bar anchor timestamps. | | {\f1 ReaAgent_ActivityLog.lua} | Opens REAPER's console and prints the recent timestamped before/after changelog from {\f1 reaagent_activity.jsonl}. |\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 All scripts share one helper module: {\f1 scripts/lib/reaagent_core.lua}.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 Quickstart\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Install via ReaPack (recommended)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab Install {\field{\*\fldinst{HYPERLINK "https://reapack.com/"}}{\fldrslt{\ul
+ReaPack
+}}}
+ in REAPER.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab Open {\b Extensions -> ReaPack -> Import repositories...} and paste this repository's {\f1 index.xml} URL.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab Open {\b Extensions -> ReaPack -> Browse packages...}, search for {\f1 ReaAgent}, and install.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Manual Install\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Copy the contents of {\f1 scripts/} (preserving {\f1 lib/reaagent_core.lua}) into your REAPER {\f1 Scripts/ReaAgent/} directory, then load the {\f1 ReaAgent_*.lua} files in REAPER's Action List.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 Basic Loop (Works With Any MCP or Plain CLI)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab Trigger {\f1 ReaAgent_Inspect.lua} and read {\f1 reaagent_inspect_receipt.json} to get exact track names and {\f1 \{GUID\}} values.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab Write a TSV manifest (for example {\f1 reaagent_mix_manifest.tsv} in your temp directory or {\f1 REAAGENT_DIR}).\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab Trigger {\f1 ReaAgent_Mix.lua} via any REAPER MCP, CLI bridge, or REAPER Action.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 4.\tx360\tab Read {\f1 reaagent_mix_receipt.json} to verify {\f1 "ok": true} and inspect every applied before/after value.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 5.\tx360\tab In REAPER, run {\f1 ReaAgent_ActivityLog.lua} anytime to review what changed across your session, or press Undo once to roll back an entire manifest.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 See {\field{\*\fldinst{HYPERLINK "SPEC.md"}}{\fldrslt{\ul
+SPEC.md
+}}}
+ for the manifest syntax, path resolution rules, receipt JSON schema, and ExtState options, and check {\field{\*\fldinst{HYPERLINK "examples/"}}{\fldrslt{\ul
+examples/
+}}}
+ for ready-to-use manifests.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 Copy-Paste Prompt for Your Agent\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Once ReaAgent is installed in REAPER, you can paste a prompt like this into your agentic programming tool (replace the last line with whatever you want done in your open project):\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 I've got ReaAgent installed in REAPER. Use ReaAgent's manifest-and-receipt workflow instead of making raw per-parameter REAPER calls:\line
+\line
+1. Run the REAPER action `ReaAgent_Inspect.lua` first and read `reaagent_inspect_receipt.json` (in `REAAGENT_DIR` or the system temp directory) to get exact track names, `\{GUID\}` values, current faders, FX, and sends.\line
+2. Never address tracks by numeric index. Always use exact Track Names or `\{GUID\}` values.\line
+3. For mix changes (`VOL`, `PAN`, `MUTE`, `ADD_FX`, `EQ`, `SEND`), volume envelopes, Master chain tweaks, MIDI groove nudges, or stem exports, write the appropriate TSV manifest following ReaAgent's `SPEC.md`, trigger the matching `ReaAgent_*.lua` action, and read its `*_receipt.json` file.\line
+4. Confirm `"ok": true` in the receipt before reporting success. If `"ok": false`, read the `"errors"` array and fix the manifest.\line
+5. In your reply, summarize the exact before/after changes from the receipt in plain language.\line
+\line
+Task: Inspect my open REAPER session and propose a clean starting balance for the tracks (don't apply changes until I approve your plan).\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 Running Tests\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The test suite runs against an in-memory mock REAPER API in standard Lua 5.3/5.4 with zero external dependencies:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 lua tests/test_reaagent.lua\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 License\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\field{\*\fldinst{HYPERLINK "LICENSE"}}{\fldrslt{\ul
+MIT
+}}}
+\par}
+}
+]]></description>
+  </metadata>
+</index>
